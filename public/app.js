@@ -11,8 +11,24 @@ async function api(url, opts) {
   return j;
 }
 
+function visible() {
+  const q = $('#q').value.trim().toLowerCase();
+  const topic = $('#topic-filter').value;
+  return entries.filter((e) => (!topic || e.topic === topic) && (!q || `${e.title} ${e.notes}`.toLowerCase().includes(q)));
+}
+
+function renderTopics() {
+  const sel = $('#topic-filter');
+  const current = sel.value;
+  const topics = [...new Set(entries.map((e) => e.topic))].sort();
+  sel.innerHTML = '<option value="">All topics</option>' + topics.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  sel.value = topics.includes(current) ? current : '';
+}
+
 function render() {
-  $('#list').innerHTML = entries.map((e) => `
+  renderTopics();
+  const shown = visible();
+  $('#list').innerHTML = shown.map((e) => `
     <li class="entry ${e.done ? 'done' : ''}">
       <div><h3 class="t">${esc(e.title)}</h3>
         <div class="meta"><span class="tag">${esc(e.topic)}</span>${new Date(e.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div></div>
@@ -22,11 +38,15 @@ function render() {
       </div>
       ${e.notes ? `<p class="notes">${esc(e.notes)}</p>` : ''}
     </li>`).join('');
-  $('#empty').hidden = entries.length > 0;
+  $('#empty').hidden = shown.length > 0;
+  $('#empty').textContent = entries.length ? 'No entry matches this search.' : 'Nothing logged yet. The first page is always the hardest.';
   $('#count').textContent = `${entries.filter((e) => e.done).length} of ${entries.length} done`;
 }
 
 async function load() { entries = await api('/api/entries'); render(); }
+
+$('#q').addEventListener('input', render);
+$('#topic-filter').addEventListener('change', render);
 
 $('#entry-form').addEventListener('submit', async (ev) => {
   ev.preventDefault();
