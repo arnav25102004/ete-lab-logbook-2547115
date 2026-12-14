@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnav's Lab Logbook</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div>
+      <p class="kicker">Lab Record &middot; DevOps</p>
+      <h1>Arnav's Lab&nbsp;Logbook</h1>
+    </div>
+    <dl class="idcard">
+      <div><dt>Name</dt><dd>Arnav Narula</dd></div>
+      <div><dt>Programme</dt><dd>MCA</dd></div>
+      <div><dt>Roll No.</dt><dd>2547115</dd></div>
+    </dl>
+  </header>
+
+  <section class="panel" aria-labelledby="add-h">
+    <h2 id="add-h">New entry</h2>
+    <form id="entry-form" autocomplete="off">
+      <label>Title<input name="title" maxlength="120" required placeholder="e.g. Lab 4 - Docker volumes"></label>
+      <label>Topic<input name="topic" maxlength="60" required placeholder="e.g. Docker"></label>
+      <label class="wide">Notes<textarea name="notes" maxlength="2000" rows="3" placeholder="What did you do, what broke, what did you learn?"></textarea></label>
+      <div class="row"><button type="submit">Add to logbook</button><span id="msg" role="status"></span></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <div class="listhead"><h2 id="list-h">Entries</h2><span id="count" class="count"></span></div>
+    <ul id="list" class="entries"></ul>
+    <p id="empty" class="empty" hidden>Nothing logged yet. The first page is always the hardest.</p>
+  </section>
+
+  <footer><span id="ver">&nbsp;</span><span id="db">&nbsp;</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
