@@ -1,6 +1,6 @@
 {
   "name": "ete-lab-logbook",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Arnav's Lab Logbook - a small Node.js + Express + MongoDB app (DevOps ETE Task 3)",
   "main": "src/server.js",
   "scripts": {
@@ -8,7 +8,9 @@
     "test": "node --test",
     "build": "node scripts/build.js"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "author": "Arnav Narula (2547115)",
   "license": "MIT",
   "dependencies": {

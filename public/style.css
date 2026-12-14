@@ -39,5 +39,7 @@ button:active{transform:translateY(1px)}
 .acts button{padding:4px 10px;font-size:12px;background:transparent;color:var(--ink)}
 .acts button:hover{color:#fff}
 .empty{text-align:center;color:var(--muted);font-style:italic;padding:24px}
+.filters{display:grid;grid-template-columns:1fr 200px;gap:12px;margin-bottom:14px}
+select{font:400 15px "Segoe UI",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);border-bottom:2px solid var(--ink);padding:8px 10px}
 footer{display:flex;justify-content:space-between;margin-top:30px;padding-top:10px;border-top:1px solid var(--rule);font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
 @media(max-width:640px){.sheet{margin:0;padding:24px 20px 16px}form{grid-template-columns:1fr}h1{font-size:30px}}

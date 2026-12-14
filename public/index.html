@@ -32,6 +32,10 @@
 
   <section aria-labelledby="list-h">
     <div class="listhead"><h2 id="list-h">Entries</h2><span id="count" class="count"></span></div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search title or notes" aria-label="Search entries">
+      <select id="topic-filter" aria-label="Filter by topic"><option value="">All topics</option></select>
+    </div>
     <ul id="list" class="entries"></ul>
     <p id="empty" class="empty" hidden>Nothing logged yet. The first page is always the hardest.</p>
   </section>
